@@ -4,6 +4,48 @@ Die folgenden Übungen dienen der **Vertiefung der in den Modulen erworbenen Ken
 
 ---
 
+<!--
+TODO: Vom Dozenten zu überarbeiten. Erst nach ausdrücklicher Freigabe wieder einblenden.
+
+## Drucksensor – Aufgabenentwurf
+
+!!! warning "Entwurf – noch nicht als Klausuraufgabe freigegeben"
+    Geometrieimport, Verbindung zwischen Membran und Rahmen sowie Referenzergebnisse sind vor dem Einsatz in einer Übung oder Klausur zu prüfen. Die Aufgabe vertieft bekannte FEM-Methoden; Kenntnisse über elektrische Sensorauswertung werden nicht vorausgesetzt.
+
+### Aufgabenstellung
+
+Gegeben ist die Geometrie eines Drucksensors in der Datei [drucksensor.stp](media/uebungen/drucksensor.stp). Eine quadratische Membran mit einer freien Seitenlänge von **10 mm** und einer Dicke von **0,1 mm** wird durch einen umlaufenden Rahmen getragen. Die Außenabmessungen des Rahmens betragen **14 mm × 14 mm**, seine Höhe beträgt **1 mm**.
+
+Für diese Aufgabe wird Silizium vereinfachend als homogen, isotrop und linear-elastisch modelliert. Verwenden Sie **E = 163.000 N/mm²** und **ν = 0,27**. Die Unterseite des umlaufenden Rahmens sei fest eingespannt. Zwischen Membran und Rahmen wird eine durchgehende mechanische Verbindung ohne Relativbewegung angenommen. Auf die freie Membranoberseite wirkt ein gleichmäßiger Druck von **p = 1 kPa = 0,001 N/mm²** senkrecht nach unten. Rechnen Sie mit kleinen Verformungen.
+
+### Drucksensor Teilaufgabe a)
+
+Nutzen Sie zwei zueinander senkrechte Symmetrieebenen durch die Membranmitte und erstellen Sie ein Viertelmodell. Begründen Sie in Excel, weshalb Geometrie, Material, Lagerung und Last diese Reduktion erlauben. Welche Verschiebungskomponenten sind an den Schnittflächen zu sperren? Welcher Druck ist auf das Viertelmodell aufzubringen?
+
+### Drucksensor Teilaufgabe b)
+
+Berechnen Sie in ANSYS die Verschiebung der Membranmitte senkrecht zur Membran. Dokumentieren Sie die Auswerterichtung und verwenden Sie für die folgenden Vergleiche den Betrag dieser Verschiebung. Führen Sie eine Netzstudie durch und weisen Sie nach, dass sich die ausgewertete Verschiebung bei weiterer Verfeinerung um weniger als **5 %** ändert. Dokumentieren Sie Netzgrößen, Elementzahlen und Ergebnisse in Excel.
+
+### Drucksensor Teilaufgabe c)
+
+Für eine ideal an allen vier Rändern eingespannte, dünne quadratische Platte unter gleichmäßigem Druck gilt näherungsweise [@TimoshenkoPlates1959]:
+
+\[
+D=\frac{Et^3}{12(1-\nu^2)},\qquad
+w_\mathrm{max}=0{,}00126\,\frac{pa^4}{D}
+\]
+
+Dabei ist \(a\) die **volle freie Seitenlänge** der Platte, \(t\) ihre Dicke und \(D\) die Plattenbiegesteifigkeit in \(\mathrm{N\,mm}\), wenn mit N und mm gerechnet wird. Die Formel setzt kleine Durchbiegungen und eine ideale Randeinspannung voraus.
+
+Berechnen Sie die analytische Mittendurchbiegung in Excel und bestimmen Sie die relative Abweichung Ihres FE-Ergebnisses vom analytischen Wert. Beurteilen Sie zusätzlich das Verhältnis \(w_\mathrm{max}/t\). Erläutern Sie, weshalb ein mitmodellierter Rahmen trotz fester Lagerung seiner Unterseite von der idealen Einspannung direkt am Membranrand abweichen kann. Netzkonvergenz und Übereinstimmung mit dem analytischen Ersatzmodell sind getrennt zu beurteilen.
+
+### Drucksensor Teilaufgabe d)
+
+Der Druck werde bei unveränderter Geometrie auf **2 kPa** erhöht. Sagen Sie die Mittendurchbiegung anhand Ihres linear-elastischen FE-Ergebnisses voraus und überprüfen Sie die Vorhersage in ANSYS. Dokumentieren Sie in Excel, auf welchen Modellannahmen diese Skalierung beruht.
+
+---
+-->
+
 ## Stahllineal
 
 Gegeben ist die Geometrie eines Stahllineals in der Datei [lineal.stp](media/uebungen/lineal.stp). Es wird durch eine Kraft \(F\) auf Zug in seiner Längsrichtung belastet, der Werkstoff sei Baustahl laut ANSYS Datenbank, jedoch mit einem **E-Modul von 210.000 N/mm²** und einer **Streckgrenze von 300 MPa**.

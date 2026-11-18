@@ -13,4 +13,7 @@
 - [x] Modul 06 – Deutsche Ausgabe „Zusammenfassung der Partizipationsfaktoren“ vom Nutzer bestätigt und in Anleitung und Aufnahmehinweis übernommen.
 - [x] Modul 06 – Resonanzabbildung nach bereitgestellter Vorlage als PNG/SVG in DE/EN ergänzt; Unwuchtmodell und schematischen kritischen Bereich benannt.
 - [ ] Modul 06 – Modellstufen mit der konkreten Buchstelle in Beitelschmidt/Dresig abgleichen; derzeit eigene schematische Darstellung und Kapitelverweis, keine übernommene Buchabbildung.
-- [ ] Optionales Frequenzantwort-Modul – zunächst über Aufnahme in den Kurs entscheiden; danach B2 fachlich prüfen und ein Anschlussbeispiel festlegen. Keine Modulankündigung auf der Kursseite.
+- [x] Frequenzantwort – B2 in einen korrigierten DE/EN-Modulentwurf überführt; noch nicht in der Navigation.
+- [ ] Frequenzantwort – Anschlussbeispiel auswählen (vorhandener Balken oder neues Beispiel); Geometrie, Material, Lagerung, Last, Auswertepunkt und Frequenzbereich festlegen und rechnen. Alte H-Profil-Aufnahmen im Medienordner sind ungeprüftes Arbeitsmaterial.
+- [ ] Frequenzantwort – Netz-, Frequenzauflösungs- und Modenzahlstudie durchführen; Referenzergebnisse und DE/EN-Screenshots ergänzen. Deutsche Menübezeichnungen für harmonisches Analysesystem, modale Verknüpfung, Dämpfung, Frequenzantwort und Phasenausgabe in ANSYS prüfen; Anleitung derzeit beschreibend.
+- [ ] Drucksensor-Aufgabenentwurf in Übungen (DE/EN auskommentiert) – vom Dozenten zu überarbeiten; erst nach ausdrücklicher Freigabe wieder einblenden. STEP-Abmessungen, Membran-Rahmen-Verbindung und Lagerfläche in ANSYS prüfen; Netzstudie, analytischen Vergleich und Druckskalierung rechnen; Referenzlösung und Klausurumfang vor Freigabe festlegen.

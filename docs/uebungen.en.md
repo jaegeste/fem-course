@@ -2,6 +2,48 @@
 
 The following exercises serve to **deepen the knowledge acquired in the modules**. All FE analyses must produce results whose magnitude is as independent as possible from the mesh influence, every numerical value used in Excel calculations must include its unit, and all analytical solutions must be created in Excel with regard to the exam.
 
+<!--
+TODO: To be revised by the lecturer. Display only after explicit approval.
+
+## Pressure Sensor – Draft Exercise
+
+!!! warning "Draft – not yet approved as an examination task"
+    Geometry import, the connection between diaphragm and frame, and reference results must be checked before use in an exercise or examination. The task consolidates familiar FEM methods; knowledge of electrical sensor readout is not required.
+
+### Task Definition
+
+The geometry of a pressure sensor is provided in [drucksensor.stp](media/uebungen/drucksensor.stp). A square diaphragm with a free side length of **10 mm** and a thickness of **0.1 mm** is supported by a surrounding frame. The frame has external dimensions of **14 mm × 14 mm** and a height of **1 mm**.
+
+For this task, silicon is modelled as homogeneous, isotropic and linearly elastic as a simplification. Use **E = 163,000 N/mm²** and **ν = 0.27**. The underside of the surrounding frame is fixed. A continuous mechanical connection without relative movement is assumed between diaphragm and frame. A uniform pressure of **p = 1 kPa = 0.001 N/mm²** acts vertically downwards, normal to the free upper diaphragm surface. Use small deformations.
+
+### Pressure sensor task a)
+
+Use two mutually perpendicular symmetry planes through the diaphragm centre and create a quarter model. Explain in Excel why geometry, material, supports and loading permit this reduction. Which displacement components must be constrained on the cut faces? Which pressure must be applied to the quarter model?
+
+### Pressure sensor task b)
+
+Calculate the displacement of the diaphragm centre normal to the diaphragm in ANSYS. Document the evaluation direction and use the magnitude of this displacement for the following comparisons. Perform a mesh study and demonstrate that the evaluated displacement changes by less than **5 %** with further refinement. Document mesh sizes, element counts and results in Excel.
+
+### Pressure sensor task c)
+
+For a thin square plate ideally clamped along all four edges under uniform pressure, the following approximation applies [@TimoshenkoPlates1959]:
+
+\[
+D=\frac{Et^3}{12(1-\nu^2)},\qquad
+w_\mathrm{max}=0.00126\,\frac{pa^4}{D}
+\]
+
+Here, \(a\) is the **full free side length** of the plate, \(t\) is its thickness and \(D\) is the plate flexural rigidity in \(\mathrm{N\,mm}\) when using N and mm. The formula assumes small deflections and ideal edge clamping.
+
+Calculate the analytical centre deflection in Excel and determine the relative deviation of your FE result from the analytical value. Also assess the ratio \(w_\mathrm{max}/t\). Explain why an explicitly modelled frame may differ from ideal clamping directly at the diaphragm edge, even when its underside is fixed. Assess mesh convergence separately from agreement with the analytical idealisation.
+
+### Pressure sensor task d)
+
+The pressure is increased to **2 kPa** without changing the geometry. Predict the centre deflection using your linear-elastic FE result and check the prediction in ANSYS. Document in Excel which modelling assumptions this scaling relies on.
+
+---
+-->
+
 ## Steel ruler
 
 The geometry of a steel ruler is provided in the file [lineal.stp](media/uebungen/lineal.stp). It is subjected to a tensile force \(F\) acting along its longitudinal direction. The material is structural steel according to the ANSYS database, but with a **Young’s modulus of 210,000 N/mm²** and a **yield strength of 300 MPa**.
