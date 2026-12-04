@@ -505,6 +505,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#verschluss" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verschluss
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gekerbte-welle" class="md-nav__link">
     <span class="md-ellipsis">
       Gekerbte Welle
@@ -535,6 +544,24 @@
   <a href="#rechteckflansch" class="md-nav__link">
     <span class="md-ellipsis">
       Rechteckflansch
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blattfeder" class="md-nav__link">
+    <span class="md-ellipsis">
+      Blattfeder
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#druckbehalter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Druckbehälter
     </span>
   </a>
   
@@ -611,6 +638,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#verschluss" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verschluss
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#gekerbte-welle" class="md-nav__link">
     <span class="md-ellipsis">
       Gekerbte Welle
@@ -641,6 +677,24 @@
   <a href="#rechteckflansch" class="md-nav__link">
     <span class="md-ellipsis">
       Rechteckflansch
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blattfeder" class="md-nav__link">
+    <span class="md-ellipsis">
+      Blattfeder
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#druckbehalter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Druckbehälter
     </span>
   </a>
   
@@ -694,6 +748,13 @@
 <p>Gegeben ist der dargestellte Niederhalter in der Datei <a href="../media/uebungen/niederhalter.stp">niederhalter.stp</a>. Er sei auf Druck beansprucht und eingespannt gemäß Abbildung. Seine Querschnittsfläche im kleinen Querschnitt ist 300 mm².</p>
 <p><a class="glightbox" href="../media/uebungen/niederhalter.png" title="Randbedingungen statisch mechanische Analyse des Niederhalters"><img alt="Randbedingungen statisch mechanische Analyse des Niederhalters" src="../media/uebungen/niederhalter.png" width="350px" /></a></p>
 <p>Berechnen Sie für den Übergang zwischen dem kleinen und großen Querschnitt die Kerbformzahl. Verwenden Sie hierzu ANSYS und Excel. Es gilt <span class="arithmatex">\(\sigma_k = \sigma_n \cdot \alpha_k\)</span>.</p>
+<hr />
+<h2 id="verschluss">Verschluss<a class="headerlink" href="#verschluss" title="Permanent link">&para;</a></h2>
+<p>Gegeben ist der in der Abbildung dargestellte Verschluss in der Datei <a href="../media/uebungen/verschluss.stp">verschluss.stp</a>. Er sei gemäß der Abbildung belastet und eingespannt.</p>
+<p><a class="glightbox" href="../media/uebungen/01_verschluss.png" title="Verschluss mit markierten Randbedingungen"><img alt="Verschluss mit markierter Einspannung und Druckkraft" src="../media/uebungen/01_verschluss.png" width="500px" /></a></p>
+<p>Berechnen Sie für den kritischen Querschnitt die Kerbformzahl. Verwenden Sie hierzu ANSYS und Excel. Es gilt <span class="arithmatex">\(\sigma_k = \sigma_n \cdot \alpha_k\)</span>.</p>
+<p>Unabhängig davon, wo Sie den kritischen Querschnitt identifizieren, ist mit einer Querschnittsfläche von <strong>1.200,00 mm²</strong> zu rechnen.</p>
+<p>Erstellen Sie für den kritischen Querschnitt ein fokussiertes Ergebnis für die Vergleichsspannung und ermitteln Sie mittels adaptiver Vernetzung eine möglichst gut angenäherte Lösung (Änderung <strong>&lt; 10 %</strong>).</p>
 <hr />
 <h2 id="gekerbte-welle">Gekerbte Welle<a class="headerlink" href="#gekerbte-welle" title="Permanent link">&para;</a></h2>
 <p>Gegeben ist die in der Abbildung dargestellte Welle in der Datei <a href="../media/uebungen/gekerbte_welle.stp">gekerbte_welle.stp</a>. Sie wird an ihrem rechten Ende (Stelle B) fest eingespannt, am linken Ende (Stelle A) mit einem Biegemoment <strong>M = 250 Nm</strong> belastet, vgl. Abbildung.</p>
@@ -753,6 +814,21 @@
 <p><strong>Zusätzlich</strong> zum in a) implementierten Druck wirke eine Zugkraft <strong>F = 25 kN</strong> auf die Stirnfläche des Rechteckflanschs, siehe Abbildung:</p>
 <p><a class="glightbox" href="../media/uebungen/rechteckflansch_2.png" title="Fläche für Zugkrafteinleitung"><img alt="Rechteckflansch, Fläche für Zugkrafteinleitung" src="../media/uebungen/rechteckflansch_2.png" width="400px" /></a></p>
 <p>Erweitern Sie ihr Modell um die Kraft und berechnen Sie mittels ANSYS die maximale Vergleichsspannung und die maximale Verformung.</p>
+<hr />
+<h2 id="blattfeder">Blattfeder<a class="headerlink" href="#blattfeder" title="Permanent link">&para;</a></h2>
+<p>Gegeben ist die dargestellte Blattfeder aus Baustahl laut ANSYS-Datenbank. Nutzen Sie die Symmetrie der Blattfeder aus. In der Datei <a href="../media/uebungen/blattfeder_schnitt.stp">blattfeder_schnitt.stp</a> steht ein Viertelmodell zur Verfügung.</p>
+<p><a class="glightbox" href="../media/uebungen/02_blattfeder.png" title="Blattfeder mit markierten Randbedingungen"><img alt="Volle Blattfeder mit markierten Einspann- und Lastflächen" src="../media/uebungen/02_blattfeder.png" width="600px" /></a></p>
+<p>Die Blattfeder ist an den seitlichen Begrenzungsflächen fest eingespannt. Dies gilt für die blau gekennzeichneten Flächen und die gegenüberliegenden Flächen. Am Vollmodell wirkt auf die rot gekennzeichnete Fläche die <strong>Gesamtkraft <span class="arithmatex">\(F = 10.000\,\mathrm{N}\)</span></strong>. </p>
+<p>Berechnen Sie mittels ANSYS die maximale Vergleichsspannung und die maximale Verformung. Verfeinern Sie das Netz an den Stellen höchster Vergleichsspannung händisch.</p>
+<hr />
+<h2 id="druckbehalter">Druckbehälter<a class="headerlink" href="#druckbehalter" title="Permanent link">&para;</a></h2>
+<h3 id="aufgabenstellung">Aufgabenstellung<a class="headerlink" href="#aufgabenstellung" title="Permanent link">&para;</a></h3>
+<p>Gegeben ist ein Druckbehälter aus Baustahl laut ANSYS-Datenbank. Er steht unter einem Innendruck von <strong>100 bar</strong>. Das Viertelmodell steht in der Datei <a href="../media/uebungen/druckbehaelter_schnitt.stp">druckbehaelter_schnitt.stp</a> zur Verfügung.</p>
+<p><a class="glightbox" href="../media/uebungen/03_druckbehaelter.png" title="Druckbehälter mit markierten Lastflächen"><img alt="Druckbehälter mit markierten Lastflächen und Zugkräften" src="../media/uebungen/03_druckbehaelter.png" width="600px" /></a></p>
+<h3 id="druckbehalter-teilaufgabe-a">Druckbehälter Teilaufgabe a)<a class="headerlink" href="#druckbehalter-teilaufgabe-a" title="Permanent link">&para;</a></h3>
+<p>Begründen Sie in Excel, warum das Viertelmodell für diesen Lastfall geeignet ist. Verwenden Sie an den Symmetrieschnittflächen reibungsfreie Lager und berechnen Sie die maximale Verformung und Vergleichsspannung.</p>
+<h3 id="druckbehalter-teilaufgabe-b">Druckbehälter Teilaufgabe b)<a class="headerlink" href="#druckbehalter-teilaufgabe-b" title="Permanent link">&para;</a></h3>
+<p>An den in der Abbildung gekennzeichneten Flächen wirkt im Vollmodell zusätzlich eine Zugkraft von <strong>50 kN</strong>. Berechnen Sie die maximale Verformung und Vergleichsspannung in einer zweiten Analyse mit denselben technischen Daten und derselben Geometrie. Verwenden Sie für die Spannung ein Konvergenzkriterium von <strong>1 %</strong> zulässiger Änderung.</p>
 <hr />
 <h2 id="tisch">Tisch<a class="headerlink" href="#tisch" title="Permanent link">&para;</a></h2>
 <p>Gegeben ist das unten gezeigt Video eines Tischs sowie die zugehörige Geometrie <a href="../media/uebungen/tisch.stp">tisch.stp</a>. Zu sehen ist ein Tisch, der nach einer kurzen Auslenkung mit großer Amplitude und über eine lange Dauer schwingt. Ein solches Verhalten ist für den Einsatz im Esszimmer unerwünscht.</p>

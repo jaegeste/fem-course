@@ -505,6 +505,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lock
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notched-shaft" class="md-nav__link">
     <span class="md-ellipsis">
       Notched Shaft
@@ -535,6 +544,24 @@
   <a href="#rectangular-flange" class="md-nav__link">
     <span class="md-ellipsis">
       Rectangular Flange
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#leaf-spring" class="md-nav__link">
+    <span class="md-ellipsis">
+      Leaf spring
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pressure-vessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pressure vessel
     </span>
   </a>
   
@@ -611,6 +638,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lock
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#notched-shaft" class="md-nav__link">
     <span class="md-ellipsis">
       Notched Shaft
@@ -641,6 +677,24 @@
   <a href="#rectangular-flange" class="md-nav__link">
     <span class="md-ellipsis">
       Rectangular Flange
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#leaf-spring" class="md-nav__link">
+    <span class="md-ellipsis">
+      Leaf spring
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pressure-vessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pressure vessel
     </span>
   </a>
   
@@ -682,6 +736,7 @@
 
 <h1 id="exercises">Exercises<a class="headerlink" href="#exercises" title="Permanent link">&para;</a></h1>
 <p>The following exercises serve to <strong>deepen the knowledge acquired in the modules</strong>. All FE analyses must produce results whose magnitude is as independent as possible from the mesh influence, every numerical value used in Excel calculations must include its unit, and all analytical solutions must be created in Excel with regard to the exam.</p>
+<hr />
 <h2 id="steel-ruler">Steel ruler<a class="headerlink" href="#steel-ruler" title="Permanent link">&para;</a></h2>
 <p>The geometry of a steel ruler is provided in the file <a href="../../media/uebungen/lineal.stp">lineal.stp</a>. It is subjected to a tensile force <span class="arithmatex">\(F\)</span> acting along its longitudinal direction. The material is structural steel according to the ANSYS database, but with a <strong>Young’s modulus of 210,000 N/mm²</strong> and a <strong>yield strength of 300 MPa</strong>.</p>
 <h3 id="steel-ruler-task-a">Steel ruler task a)<a class="headerlink" href="#steel-ruler-task-a" title="Permanent link">&para;</a></h3>
@@ -693,6 +748,13 @@
 <p>The illustrated hold-down device is provided in the file <a href="../../media/uebungen/niederhalter.stp">niederhalter.stp</a>. It is subjected to compression and fixed according to the figure. Its cross-sectional area in the small cross-section is 300 mm².</p>
 <p><a class="glightbox" href="../../media/uebungen/niederhalter.png" title="Boundary conditions for the static structural analysis of the hold-down device"><img alt="Boundary conditions for the static structural analysis of the hold-down device" src="../../media/uebungen/niederhalter.png" width="350px" /></a></p>
 <p>Determine the notch stress factor for the transition between the small and large cross-section. Use ANSYS and Excel for this purpose. The relation <span class="arithmatex">\(\sigma_k = \sigma_n \cdot \alpha_k\)</span> applies.</p>
+<hr />
+<h2 id="lock">Lock<a class="headerlink" href="#lock" title="Permanent link">&para;</a></h2>
+<p>The lock shown in the figure is provided in <a href="../../media/uebungen/verschluss.stp">verschluss.stp</a>. It is loaded and fixed as shown in the figure.</p>
+<p><a class="glightbox" href="../../media/uebungen/01_verschluss.png" title="Lock with the boundary conditions marked"><img alt="Lock with the fixed support and compressive force marked" src="../../media/uebungen/01_verschluss.png" width="500px" /></a></p>
+<p>Calculate the stress concentration factor for the critical cross-section using ANSYS and Excel. Use the relationship <span class="arithmatex">\(\sigma_k = \sigma_n \cdot \alpha_k\)</span>.</p>
+<p>Regardless of where you identify the critical cross-section, use a cross-sectional area of <strong>1,200.00 mm²</strong> in the calculation.</p>
+<p>Create a focused result for the equivalent stress at the critical cross-section and use adaptive meshing to obtain the best possible approximation (change <strong>&lt; 10%</strong>).</p>
 <hr />
 <h2 id="notched-shaft">Notched Shaft<a class="headerlink" href="#notched-shaft" title="Permanent link">&para;</a></h2>
 <p>The shaft shown in the figure is given in the file <a href="../../media/uebungen/gekerbte_welle.stp">gekerbte_welle.stp</a>. It is fully fixed at its right end (location B) and loaded by a bending moment <strong>M = 250 Nm</strong> at the left end (location A), see figure.</p>
@@ -752,6 +814,21 @@
 <p><strong>In addition</strong> to the pressure implemented in a), a tensile force <strong>F = 25 kN</strong> acts on the end face of the rectangular flange, as shown in the figure:</p>
 <p><a class="glightbox" href="../../media/uebungen/rechteckflansch_2.png" title="Surface for tensile force application"><img alt="Rectangular flange, surface for tensile force application" src="../../media/uebungen/rechteckflansch_2.png" width="400px" /></a></p>
 <p>Extend the model by adding the force and use ANSYS to calculate the maximum equivalent stress and the maximum deformation.</p>
+<hr />
+<h2 id="leaf-spring">Leaf spring<a class="headerlink" href="#leaf-spring" title="Permanent link">&para;</a></h2>
+<p>The leaf spring shown is made of structural steel according to the ANSYS database. Use the symmetry of the leaf spring. A quarter model is provided in <a href="../../media/uebungen/blattfeder_schnitt.stp">blattfeder_schnitt.stp</a>.</p>
+<p><a class="glightbox" href="../../media/uebungen/02_blattfeder.png" title="Leaf spring with the boundary conditions marked"><img alt="Full leaf spring with the support and load faces marked" src="../../media/uebungen/02_blattfeder.png" width="600px" /></a></p>
+<p>The leaf spring is fixed at the lateral boundary faces. This applies to the faces marked in blue and the opposite faces. On the full model, the <strong>total force <span class="arithmatex">\(F = 10{,}000\,\mathrm{N}\)</span></strong> acts on the face marked in red.</p>
+<p>Use ANSYS to calculate the maximum equivalent stress and the maximum deformation. Refine the mesh manually at the locations of highest equivalent stress.</p>
+<hr />
+<h2 id="pressure-vessel">Pressure vessel<a class="headerlink" href="#pressure-vessel" title="Permanent link">&para;</a></h2>
+<h3 id="task-definition">Task Definition<a class="headerlink" href="#task-definition" title="Permanent link">&para;</a></h3>
+<p>A pressure vessel made of structural steel according to the ANSYS database is subjected to an internal pressure of <strong>100 bar</strong>. The quarter model is provided in <a href="../../media/uebungen/druckbehaelter_schnitt.stp">druckbehaelter_schnitt.stp</a>.</p>
+<p><a class="glightbox" href="../../media/uebungen/03_druckbehaelter.png" title="Pressure vessel with the loaded faces marked"><img alt="Pressure vessel with the loaded faces and tensile forces marked" src="../../media/uebungen/03_druckbehaelter.png" width="600px" /></a></p>
+<h3 id="pressure-vessel-subtask-a">Pressure vessel subtask a)<a class="headerlink" href="#pressure-vessel-subtask-a" title="Permanent link">&para;</a></h3>
+<p>Explain in Excel why the quarter model is suitable for this load case. Apply frictionless supports to the symmetry cut faces and calculate the maximum deformation and equivalent stress.</p>
+<h3 id="pressure-vessel-subtask-b">Pressure vessel subtask b)<a class="headerlink" href="#pressure-vessel-subtask-b" title="Permanent link">&para;</a></h3>
+<p>In the full model, an additional tensile force of <strong>50 kN</strong> acts on the faces marked in the figure. Calculate the maximum deformation and equivalent stress in a second analysis using the same engineering data and geometry. Use a convergence criterion of <strong>1%</strong> allowable change for the stress.</p>
 <hr />
 <h2 id="table">Table<a class="headerlink" href="#table" title="Permanent link">&para;</a></h2>
 <p>Given is the video of a table shown below as well as the associated geometry <a href="../../media/uebungen/tisch.stp">tisch.stp</a>. The video shows a table that, after a short excitation, oscillates with large amplitude and over a long duration. Such behaviour is undesirable for use in a dining room.</p>

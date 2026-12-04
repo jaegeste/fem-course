@@ -1,0 +1,869 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://jaegeste.github.io/fem-course/en/09_frequenzantwort/">
+      
+      
+      
+      
+      <link rel="icon" href="../../media/logo/hfu_logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Module 07 – Frequency Response - FEM Course Prof. Jäger</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../overrides/main.css">
+    
+      <link rel="stylesheet" href="../../overrides/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+   <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+    html.glightbox-open { overflow: initial; height: 100%; }
+    .gslide-title { margin-top: 0px; user-select: text; }
+    .gslide-desc { color: #666; user-select: text; }
+    .gslide-image img { background: white; }
+    .gscrollbar-fixer { padding-right: 15px; }
+    .gdesc-inner { font-size: 0.75rem; }
+    body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color);}
+    body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color);}
+    body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color);}</style> <script src="../../assets/javascripts/glightbox.min.js"></script></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#module-07-frequency-response" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../" title="FEM Course Prof. Jäger" class="md-header__button md-logo" aria-label="FEM Course Prof. Jäger" data-md-component="logo">
+      
+  <img src="../../media/logo/hfu_logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FEM Course Prof. Jäger
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Module 07 – Frequency Response
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../09_frequenzantwort/" hreflang="de" class="md-select__link">
+              🇩🇪 Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              🇬🇧 English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="FEM Course Prof. Jäger" class="md-nav__button md-logo" aria-label="FEM Course Prof. Jäger" data-md-component="logo">
+      
+  <img src="../../media/logo/hfu_logo.svg" alt="logo">
+
+    </a>
+    FEM Course Prof. Jäger
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_einfuehrung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_installation_erste_schritte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation and getting started
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_kragbalken/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Module 1 Cantilever Beam
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_kerbwirkung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Module 2 Stress Concentration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_elementtypen_ansatzf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Module 3 Element Types/Shape functions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_krafteinleitung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Module 4 Load Application
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_symmetrie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Module 5 Model Reduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_modalanalyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Module 6 Modal Analysis
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uebungen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exercises
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      Learning Objectives
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motivation-and-key-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motivation and Key Questions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theoretical-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      Theoretical Background
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-definition-intended-follow-on-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      Task Definition – Intended Follow-on Example
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-in-ansys-intended-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Implementation in ANSYS – Intended Workflow
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion-of-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Discussion of Results
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-development-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example Development Status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#self-assessment-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Self-assessment Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="module-07-frequency-response">Module 07 – Frequency Response<a class="headerlink" href="#module-07-frequency-response" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Draft – not yet approved for the course</p>
+<p>This module is prepared for a future extension and has not yet been added to the navigation. The application example, its load data and the ANSYS screenshots still need to be selected and checked. The following steps describe the intended workflow; numerical reference results are not yet available.</p>
+</div>
+<h2 id="learning-objectives">Learning Objectives<a class="headerlink" href="#learning-objectives" title="Permanent link">&para;</a></h2>
+<p>This module develops the following knowledge and skills:</p>
+<ul>
+<li>Difference between modal analysis and harmonic analysis</li>
+<li>Steady-state response of a linear structure to a harmonic load</li>
+<li>Meaning of amplitude, phase and frequency response function</li>
+<li>Effect of damping on resonance amplification</li>
+<li>Implementation of a harmonic analysis using mode superposition</li>
+<li>Assessment of mesh, frequency resolution and number of retained modes</li>
+</ul>
+<h2 id="motivation-and-key-questions">Motivation and Key Questions<a class="headerlink" href="#motivation-and-key-questions" title="Permanent link">&para;</a></h2>
+<p><a href="../08_modalanalyse/">Modal analysis</a> determines natural frequencies and mode shapes. However, it does not provide a physical vibration amplitude under a specified external load. Harmonic analysis extends this investigation: How strongly does a structure vibrate at a particular excitation frequency? What is the phase difference between load and response?</p>
+<p>The steady-state response after the initial transient is considered. A single impact or the initial transient requires a transient analysis. A harmonic stress analysis alone does not constitute a fatigue assessment either.</p>
+<h2 id="theoretical-background">Theoretical Background<a class="headerlink" href="#theoretical-background" title="Permanent link">&para;</a></h2>
+<h3 id="equation-of-motion-and-steady-state-response">Equation of Motion and Steady-State Response<a class="headerlink" href="#equation-of-motion-and-steady-state-response" title="Permanent link">&para;</a></h3>
+<p>For the linear FE model with viscous damping:</p>
+<div class="arithmatex">\[
+M\ddot{u}(t)+C\dot{u}(t)+Ku(t)=p(t)
+\]</div>
+<p>Here, <span class="arithmatex">\(M\)</span>, <span class="arithmatex">\(C\)</span> and <span class="arithmatex">\(K\)</span> are the mass, damping and stiffness matrices. Using the complex load amplitude <span class="arithmatex">\(\hat p\)</span> and <span class="arithmatex">\(\omega=2\pi f\)</span>, the load is written as</p>
+<div class="arithmatex">\[
+p(t)=\operatorname{Re}\left(\hat p\,\mathrm{e}^{\mathrm{i}\omega t}\right)
+\]</div>
+<p>The corresponding assumption for the steady-state displacement is <span class="arithmatex">\(u(t)=\operatorname{Re}(\hat u\,\mathrm{e}^{\mathrm{i}\omega t})\)</span>. This gives:</p>
+<div class="arithmatex">\[
+\underbrace{\left(K-\omega^2M+\mathrm{i}\omega C\right)}_{K_\mathrm{dyn}(\omega)}\hat u=\hat p
+\]</div>
+<p>The dynamic stiffness <span class="arithmatex">\(K_\mathrm{dyn}\)</span> depends on the excitation frequency. For an individual displacement degree of freedom, <span class="arithmatex">\(\lvert\hat u_j\rvert\)</span> is the amplitude and <span class="arithmatex">\(\arg(\hat u_j)\)</span> is the phase relative to the chosen time reference. A sinusoidal excitation can be represented in the same notation by an appropriate load phase <sup id="fnref:AnsysHarmonicTheory"><a class="footnote-ref" href="#fn:AnsysHarmonicTheory">1</a></sup>.</p>
+<h3 id="frequency-response-function">Frequency Response Function<a class="headerlink" href="#frequency-response-function" title="Permanent link">&para;</a></h3>
+<p>For a single harmonic force at degree of freedom <span class="arithmatex">\(k\)</span> and the displacement response at degree of freedom <span class="arithmatex">\(j\)</span>:</p>
+<div class="arithmatex">\[
+H_{jk}(\omega)=\frac{\hat u_j(\omega)}{\hat F_k(\omega)}
+\]</div>
+<p>This displacement frequency response function has the unit <span class="arithmatex">\(\mathrm{m/N}\)</span>. Magnitude and phase depend on excitation location, measurement location and direction. For several simultaneous loads, their spatial distribution, including relative phases, must be specified.</p>
+<p>A natural frequency does not necessarily produce a visible peak in every frequency response function. The load must excite the corresponding mode, and the selected response quantity must capture it. A fixed evaluation point with a specified direction is therefore more informative than a displacement maximum whose location changes across the structure.</p>
+<h3 id="damping-and-dynamic-amplification">Damping and Dynamic Amplification<a class="headerlink" href="#damping-and-dynamic-amplification" title="Permanent link">&para;</a></h3>
+<p>For the viscously damped single-degree-of-freedom oscillator with mass <span class="arithmatex">\(m\)</span>, damping coefficient <span class="arithmatex">\(d\)</span>, spring stiffness <span class="arithmatex">\(c\)</span> and constant force amplitude <span class="arithmatex">\(F_0\)</span>:</p>
+<div class="arithmatex">\[
+m\ddot{x}+d\dot{x}+cx=F_0\cos(\omega t),\qquad
+\omega_0=\sqrt{\frac{c}{m}},\qquad
+\zeta=\frac{d}{2\sqrt{mc}},\qquad r=\frac{\omega}{\omega_0}
+\]</div>
+<p>The amplitude relative to the static displacement <span class="arithmatex">\(x_\mathrm{stat}=F_0/c\)</span> is:</p>
+<div class="arithmatex">\[
+V(r)=\frac{X}{x_\mathrm{stat}}
+=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}
+\]</div>
+<p>The phase lag is calculated with the correct quadrant using <span class="arithmatex">\(\varphi=\operatorname{atan2}(2\zeta r,1-r^2)\)</span>; the response is <span class="arithmatex">\(x(t)=X\cos(\omega t-\varphi)\)</span>. At <span class="arithmatex">\(r=1\)</span> and <span class="arithmatex">\(\zeta&gt;0\)</span>, <span class="arithmatex">\(V=1/(2\zeta)\)</span>. For <span class="arithmatex">\(0&lt;\zeta&lt;1/\sqrt{2}\)</span>, the amplitude maximum occurs at <span class="arithmatex">\(r=\sqrt{1-2\zeta^2}\)</span>, slightly below the undamped natural frequency.</p>
+<p>Increasing damping reduces and broadens the resonance peak of this model. However, it does not bring the motion to rest while harmonic excitation continues: the free component decays, but the forced response persists. Without damping, there is no finite steady-state solution when a coupled mode is excited at resonance.</p>
+<div class="admonition note">
+<p class="admonition-title">Scope</p>
+<p>This amplification function applies to a single-degree-of-freedom oscillator with constant force amplitude. For unbalance excitation, the force amplitude increases with the square of rotational speed. The curves must therefore not be equated directly.</p>
+</div>
+<h3 id="mode-superposition">Mode Superposition<a class="headerlink" href="#mode-superposition" title="Permanent link">&para;</a></h3>
+<p>The displacement is approximated using a limited number of mode shapes:</p>
+<div class="arithmatex">\[
+u(t)\approx\Phi q(t)=\sum_{r=1}^{n}\phi_r q_r(t)
+\]</div>
+<p>For decoupled modal equations, each retained mode satisfies:</p>
+<div class="arithmatex">\[
+\left(k_r-\omega^2m_r+\mathrm{i}\omega c_r\right)\hat q_r=\hat p_r
+\]</div>
+<p>The reduction can considerably decrease computational effort. Its accuracy depends on the suitability of the modal basis. The number of retained modes must therefore be checked through comparison calculations; the first six modes are not a general accuracy criterion. A direct harmonic solution does not require a preceding modal analysis <sup id="fnref:AnsysHarmonicGuide"><a class="footnote-ref" href="#fn:AnsysHarmonicGuide">2</a></sup>.</p>
+<h3 id="modelling-assumptions-and-damping-models">Modelling Assumptions and Damping Models<a class="headerlink" href="#modelling-assumptions-and-damping-models" title="Permanent link">&para;</a></h3>
+<p>The analysis assumes linear behaviour, small deformations and unchanged support and contact conditions. Young’s modulus and geometry determine stiffness; density is additionally required for inertia.</p>
+<p>Viscous damping, modal damping ratios and structural damping are different models. For Rayleigh damping, for example, <span class="arithmatex">\(C=\alpha M+\beta K\)</span>, with <span class="arithmatex">\(\alpha\)</span> in <span class="arithmatex">\(\mathrm{s^{-1}}\)</span> and <span class="arithmatex">\(\beta\)</span> in <span class="arithmatex">\(\mathrm{s}\)</span>. A modal damping ratio <span class="arithmatex">\(\zeta\)</span> is dimensionless. A structural loss factor must not be entered as the same numerical value without checking its definition.</p>
+<h2 id="task-definition-intended-follow-on-example">Task Definition – Intended Follow-on Example<a class="headerlink" href="#task-definition-intended-follow-on-example" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Example to be selected</p>
+<p>The aim is a harmonic analysis of a structure already known from modal analysis. Whether to use the beam from that module or develop a new example remains open. Geometry, material, support faces, load amplitude, load direction, evaluation point and frequency range must be specified before the analysis is carried out.</p>
+</div>
+<p>The following investigations are intended for the future example:</p>
+<ol>
+<li>Determine natural frequencies and mode shapes of the supported model.</li>
+<li>Apply a harmonic load with specified amplitude and phase.</li>
+<li>Evaluate magnitude and phase of directional displacement at a fixed point over frequency.</li>
+<li>Investigate the effect of damping. The value <span class="arithmatex">\(\zeta=0.02\)</span> from the source material may serve as an illustrative calculation case; it is not an experimentally determined material property.</li>
+<li>Vary mesh, frequency resolution and number of retained modes separately.</li>
+<li>Investigate stresses at selected response peaks and check the assumption of linear behaviour.</li>
+</ol>
+<h2 id="implementation-in-ansys-intended-workflow">Implementation in ANSYS – Intended Workflow<a class="headerlink" href="#implementation-in-ansys-intended-workflow" title="Permanent link">&para;</a></h2>
+<h3 id="1-project-management-and-geometry-import">1. Project Management and Geometry Import<a class="headerlink" href="#1-project-management-and-geometry-import" title="Permanent link">&para;</a></h3>
+<p>Create a Modal analysis system and import the selected geometry. Document the project and units as in the previous modules.</p>
+<h3 id="2-material-and-mesh">2. Material and Mesh<a class="headerlink" href="#2-material-and-mesh" title="Permanent link">&para;</a></h3>
+<p>Assign Young’s modulus, Poisson’s ratio and density. Adapt the mesh and element order to the geometry and assess them using the relevant natural frequencies and subsequently the response quantities. A uniform-looking mesh alone does not demonstrate accuracy.</p>
+<p>An Euler–Bernoulli beam solution can serve as an analytical comparison for sufficiently slender beams. It must not be equated with the actual element formulation: BEAM188 and BEAM189 include shear deformation according to Timoshenko theory; see <a href="../05_elementtypen_ansatzf/">Element Types</a>. For a solid model, the solid element formulation used is relevant.</p>
+<h3 id="3-modal-analysis-and-linking">3. Modal Analysis and Linking<a class="headerlink" href="#3-modal-analysis-and-linking" title="Permanent link">&para;</a></h3>
+<p>Apply the intended support conditions and calculate suitable modes. Then link a Harmonic Response analysis to the modal solution. Check which geometry, mesh and support data have been transferred. A mode shape plot does not provide a load amplitude.</p>
+<h3 id="4-harmonic-load-and-damping">4. Harmonic Load and Damping<a class="headerlink" href="#4-harmonic-load-and-damping" title="Permanent link">&para;</a></h3>
+<p>Specify load face or location, direction, amplitude and phase. Pressure acts normal to the selected face; a global direction can only be inferred if the face orientation is known. Explicitly document the damping model and its parameters <sup id="fnref2:AnsysHarmonicGuide"><a class="footnote-ref" href="#fn:AnsysHarmonicGuide">2</a></sup>.</p>
+<h3 id="5-frequency-range-and-resolution">5. Frequency Range and Resolution<a class="headerlink" href="#5-frequency-range-and-resolution" title="Permanent link">&para;</a></h3>
+<p>Choose the frequency range from the investigation objective and relevant modes. Use additional frequency points near narrow peaks. A fixed number of 50 intervals is insufficient as evidence of accuracy. Increase resolution until the location and magnitude of the evaluated peak change sufficiently little.</p>
+<h3 id="6-evaluation">6. Evaluation<a class="headerlink" href="#6-evaluation" title="Permanent link">&para;</a></h3>
+<p>Evaluate directional displacement amplitude and phase at the specified point. Document frequency in Hz, displacement with its unit and phase in degrees. If a phase jump occurs, first check the chosen angle representation and very small response amplitudes.</p>
+<p>Investigate stresses at the frequencies governing those stresses. A displacement peak at one point need not coincide with the greatest local stress. For complex multicomponent stress states, consider the definition of the reported equivalent stress, including its phase evaluation.</p>
+<h2 id="discussion-of-results">Discussion of Results<a class="headerlink" href="#discussion-of-results" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Do prominent response frequencies correspond to mode shapes that can be excited?</li>
+<li>How do amplitude and phase change with damping?</li>
+<li>Does the result remain stable with a finer mesh, higher frequency resolution and a larger modal basis?</li>
+<li>Are stresses and displacements consistent with the linear modelling assumptions?</li>
+<li>Does the response at low frequencies approach the corresponding static solution, provided there is no rigid-body motion?</li>
+</ul>
+<p>Numerical results are to be added only after these checks have been carried out. Comparison with an analytical solution checks the computational model; experimental validation requires measurement data.</p>
+<h2 id="example-development-status">Example Development Status<a class="headerlink" href="#example-development-status" title="Permanent link">&para;</a></h2>
+<p>The geometry <a href="../../media/09_frequenzantwort/Hbeam.stp">Hbeam.stp</a> and the ten original English screenshots are retained as working material in this module’s media folder. They document the origin of the H-section example and are not yet embedded as course instructions.</p>
+<p>The source material uses an H-section fixed at both end faces, a global element size of 15 mm and a pressure amplitude of 2,000 MPa. Material data and loading are insufficiently documented or checked for a reliable reference example. These settings and the results shown are therefore not adopted as reference data. Future use requires a suitable load, a reproducible mesh study and new DE/EN screenshots.</p>
+<h2 id="self-assessment-quiz">Self-assessment Quiz<a class="headerlink" href="#self-assessment-quiz" title="Permanent link">&para;</a></h2>
+<!-- markdownlint-disable MD033 -->
+
+<div class="quiz"><h3>Which response does a harmonic analysis calculate?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-0-0" ><label for="quiz-0-0">The complete initial transient after a load is switched on</label></div><div><input type="radio" name="answer" value="1" id="quiz-0-1" correct><label for="quiz-0-1">The steady-state response to harmonic excitation</label></div><div><input type="radio" name="answer" value="2" id="quiz-0-2" ><label for="quiz-0-2">Only natural frequencies without an external load</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">Amplitude and phase are determined for the specified excitation frequency.</section></div>
+
+<div class="quiz"><h3>What happens with damping present while harmonic excitation continues?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-1-0" correct><label for="quiz-1-0">The free component decays; the steady-state forced response persists.</label></div><div><input type="radio" name="answer" value="1" id="quiz-1-1" ><label for="quiz-1-1">All motion eventually comes to rest.</label></div><div><input type="radio" name="answer" value="2" id="quiz-1-2" ><label for="quiz-1-2">The force amplitude automatically becomes zero.</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">Damping does not mean that the structure comes to rest while excitation continues.</section></div>
+
+<div class="quiz"><h3>How is a narrow resonance peak resolved reliably?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-2-0" ><label for="quiz-2-0">By using the largest possible load amplitude</label></div><div><input type="radio" name="answer" value="1" id="quiz-2-1" ><label for="quiz-2-1">By retaining exactly six modes in every model</label></div><div><input type="radio" name="answer" value="2" id="quiz-2-2" correct><label for="quiz-2-2">By checking with additional frequency points around the peak</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">Mesh, modal basis and frequency resolution must be assessed separately.</section></div>
+
+<div class="quiz"><h3>Why may a natural frequency be barely visible in the chosen frequency response function?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-3-0" ><label for="quiz-3-0">Every natural frequency must appear equally strongly in every frequency response function.</label></div><div><input type="radio" name="answer" value="1" id="quiz-3-1" correct><label for="quiz-3-1">The load barely excites the mode, or the evaluation point barely captures it.</label></div><div><input type="radio" name="answer" value="2" id="quiz-3-2" ><label for="quiz-3-2">Material density has no role in dynamics.</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">The locations and directions of excitation and response determine how visible a mode is.</section></div>
+
+<!-- markdownlint-enable MD033 -->
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:AnsysHarmonicTheory">
+<p>Ansys, Inc. Harmonic analysis: theory reference. URL: <a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/ans_thry/thy_anproc4.html">https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/ans_thry/thy_anproc4.html</a> (visited on 2026-11-18).&#160;<a class="footnote-backref" href="#fnref:AnsysHarmonicTheory" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:AnsysHarmonicGuide">
+<p>Ansys, Inc. Harmonic response analysis: mechanical user's guide. URL: <a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/wb_sim/ds_harmonic_analysis_type.html">https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/wb_sim/ds_harmonic_analysis_type.html</a> (visited on 2026-11-18).&#160;<a class="footnote-backref" href="#fnref:AnsysHarmonicGuide" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:AnsysHarmonicGuide" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div><style type="text/css">.quiz {
+  border: 1px solid black;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+/* Set margin-top of first quiz child */
+.quiz > *:first-child {
+  margin-top: 0;
+}
+.hidden {
+  display: none;
+}
+
+form button {
+  background-color: var(--md-primary-fg-color);
+  border: none;
+  color: var(--md-primary-bg-color);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 0.8rem;
+}
+
+.wrong label {
+  color: red;
+}
+.correct label {
+  color: green;
+}
+
+fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+}
+fieldset input {
+  margin: 0 10px;
+}
+fieldset label {
+  margin: 0 10px;
+}
+
+label.correct {
+  color: green;
+}
+label.wrong {
+  color: red;
+}
+input[type='radio'].correct {
+  accent-color: green;
+}
+input[type='radio'].wrong {
+  accent-color: red;
+}
+.content {
+  margin: 10px;
+}
+</style><script type="text/javascript" defer>document.querySelectorAll('.quiz').forEach((quiz) => {
+  let form = quiz.querySelector('form');
+  let fieldset = form.querySelector('fieldset');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    let selectedAnswers = form.querySelectorAll('input[name="answer"]:checked');
+    let correctAnswers = fieldset.querySelectorAll(
+      'input[name="answer"][correct]'
+    );
+    // Check if all correct answers are selected
+    let is_correct = selectedAnswers.length === correctAnswers.length;
+    for (let i = 0; i < selectedAnswers.length; i++) {
+      if (!selectedAnswers[i].hasAttribute('correct')) {
+        is_correct = false;
+        break;
+      }
+    }
+    let section = quiz.querySelector('section');
+    if (is_correct) {
+      section.classList.remove('hidden');
+      resetFieldset(fieldset);
+      // Mark all fields with colors
+      const allAnswers = fieldset.querySelectorAll('input[name="answer"]');
+      for (let i = 0; i < allAnswers.length; i++) {
+        if (allAnswers[i].hasAttribute('correct')) {
+          allAnswers[i].parentElement.classList.add('correct');
+        } else {
+          allAnswers[i].parentElement.classList.add('wrong');
+        }
+      }
+    } else {
+      section.classList.add('hidden');
+      resetFieldset(fieldset);
+      // Mark wrong fields with colors
+      for (let i = 0; i < selectedAnswers.length; i++) {
+        if (!selectedAnswers[i].hasAttribute('correct')) {
+          selectedAnswers[i].parentElement.classList.add('wrong');
+        } else {
+          selectedAnswers[i].parentElement.classList.add('correct');
+        }
+      }
+    }
+  });
+});
+
+function resetFieldset(fieldset) {
+  const fieldsetChildren = fieldset.children;
+  for (let i = 0; i < fieldsetChildren.length; i++) {
+    fieldsetChildren[i].classList.remove('wrong');
+    fieldsetChildren[i].classList.remove('correct');
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <p style="text-align: center; font-size: 0.8em;">
+  © 2025 Prof. Dr.-Ing. Steffen Jäger – All rights reserved.
+</p>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+      
+        <script src="../../js/plotly-init.js"></script>
+      
+    
+  <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "fade"});
+document$.subscribe(() => { lightbox.reload() });
+</script></body>
+</html>

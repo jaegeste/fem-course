@@ -1,0 +1,869 @@
+
+<!doctype html>
+<html lang="de" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://jaegeste.github.io/fem-course/09_frequenzantwort/">
+      
+      
+      
+      
+      <link rel="icon" href="../media/logo/hfu_logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Modul 07 – Frequenzantwort - FEM Course Prof. Jäger</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../overrides/main.css">
+    
+      <link rel="stylesheet" href="../overrides/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+   <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+    html.glightbox-open { overflow: initial; height: 100%; }
+    .gslide-title { margin-top: 0px; user-select: text; }
+    .gslide-desc { color: #666; user-select: text; }
+    .gslide-image img { background: white; }
+    .gscrollbar-fixer { padding-right: 15px; }
+    .gdesc-inner { font-size: 0.75rem; }
+    body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color);}
+    body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color);}
+    body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color);}</style> <script src="../assets/javascripts/glightbox.min.js"></script></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#modul-07-frequenzantwort" class="md-skip">
+          Zum Inhalt
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Kopfzeile">
+    <a href=".." title="FEM Course Prof. Jäger" class="md-header__button md-logo" aria-label="FEM Course Prof. Jäger" data-md-component="logo">
+      
+  <img src="../media/logo/hfu_logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FEM Course Prof. Jäger
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Modul 07 – Frequenzantwort
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sprache wechseln">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="de" class="md-select__link">
+              🇩🇪 Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/09_frequenzantwort/" hreflang="en" class="md-select__link">
+              🇬🇧 English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Suche" placeholder="Suche" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Suche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Zurücksetzen" aria-label="Zurücksetzen" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Suche wird initialisiert
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="FEM Course Prof. Jäger" class="md-nav__button md-logo" aria-label="FEM Course Prof. Jäger" data-md-component="logo">
+      
+  <img src="../media/logo/hfu_logo.svg" alt="logo">
+
+    </a>
+    FEM Course Prof. Jäger
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Startseite
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_einfuehrung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Einführung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_installation_erste_schritte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation und erste Schritte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_kragbalken/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modul 1 Kragbalken
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_kerbwirkung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modul 2 Kerbwirkung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_elementtypen_ansatzf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modul 3 Elementtypen/Ansatzfunktionen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_krafteinleitung/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modul 4 Krafteinleitung
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_symmetrie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modul 5 Modellreduktion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08_modalanalyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modul 6 Modalanalyse
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uebungen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhaltsverzeichnis">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhaltsverzeichnis
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#lernziele" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lernziele
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motivation-und-zentrale-fragestellungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motivation und zentrale Fragestellungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theoretischer-hintergrund" class="md-nav__link">
+    <span class="md-ellipsis">
+      Theoretischer Hintergrund
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aufgabenstellung-vorgesehenes-anschlussbeispiel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aufgabenstellung – vorgesehenes Anschlussbeispiel
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#umsetzung-in-ansys-vorgesehener-ablauf" class="md-nav__link">
+    <span class="md-ellipsis">
+      Umsetzung in ANSYS – vorgesehener Ablauf
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diskussion-der-ergebnisse" class="md-nav__link">
+    <span class="md-ellipsis">
+      Diskussion der Ergebnisse
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arbeitsstand-des-beispiels" class="md-nav__link">
+    <span class="md-ellipsis">
+      Arbeitsstand des Beispiels
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz-zur-selbstkontrolle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Quiz zur Selbstkontrolle
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="modul-07-frequenzantwort">Modul 07 – Frequenzantwort<a class="headerlink" href="#modul-07-frequenzantwort" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Entwurf – noch nicht für den Kurs freigegeben</p>
+<p>Dieses Modul ist für eine spätere Erweiterung vorbereitet und noch nicht in die Navigation aufgenommen. Das Anwendungsbeispiel, seine Lastdaten und die ANSYS-Aufnahmen sind noch festzulegen und zu prüfen. Die folgenden Arbeitsschritte beschreiben den vorgesehenen Ablauf; numerische Referenzergebnisse liegen noch nicht vor.</p>
+</div>
+<h2 id="lernziele">Lernziele<a class="headerlink" href="#lernziele" title="Permanent link">&para;</a></h2>
+<p>In diesem Modul werden folgende Inhalte und Kompetenzen vermittelt:</p>
+<ul>
+<li>Unterschied zwischen Modalanalyse und harmonischer Analyse</li>
+<li>Stationäre Antwort einer linearen Struktur auf eine harmonische Last</li>
+<li>Bedeutung von Amplitude, Phase und Frequenzgangfunktion</li>
+<li>Einfluss der Dämpfung auf Resonanzüberhöhungen</li>
+<li>Umsetzung einer harmonischen Analyse mit Modenüberlagerung</li>
+<li>Prüfung von Netz, Frequenzauflösung und berücksichtigter Modenzahl</li>
+</ul>
+<h2 id="motivation-und-zentrale-fragestellungen">Motivation und zentrale Fragestellungen<a class="headerlink" href="#motivation-und-zentrale-fragestellungen" title="Permanent link">&para;</a></h2>
+<p>Die <a href="../08_modalanalyse/">Modalanalyse</a> bestimmt Eigenfrequenzen und Eigenformen. Sie liefert jedoch keine physikalische Schwingungsamplitude unter einer vorgegebenen äußeren Last. Die harmonische Analyse ergänzt diese Betrachtung: Wie stark schwingt eine Struktur bei einer bestimmten Anregungsfrequenz? Welche Phasenverschiebung besteht zwischen Last und Antwort?</p>
+<p>Betrachtet wird die stationäre Antwort nach dem Einschwingen. Ein einzelner Stoß oder der zeitliche Einschwingvorgang erfordert eine transiente Betrachtung. Auch eine harmonische Spannungsberechnung allein ist noch kein Ermüdungsnachweis.</p>
+<h2 id="theoretischer-hintergrund">Theoretischer Hintergrund<a class="headerlink" href="#theoretischer-hintergrund" title="Permanent link">&para;</a></h2>
+<h3 id="bewegungsgleichung-und-stationare-antwort">Bewegungsgleichung und stationäre Antwort<a class="headerlink" href="#bewegungsgleichung-und-stationare-antwort" title="Permanent link">&para;</a></h3>
+<p>Für das lineare FE-Modell mit viskoser Dämpfung gilt:</p>
+<div class="arithmatex">\[
+M\ddot{u}(t)+C\dot{u}(t)+Ku(t)=p(t)
+\]</div>
+<p>Dabei sind <span class="arithmatex">\(M\)</span>, <span class="arithmatex">\(C\)</span> und <span class="arithmatex">\(K\)</span> die Massen-, Dämpfungs- und Steifigkeitsmatrix. Mit der komplexen Lastamplitude <span class="arithmatex">\(\hat p\)</span> und <span class="arithmatex">\(\omega=2\pi f\)</span> wird die Last als</p>
+<div class="arithmatex">\[
+p(t)=\operatorname{Re}\left(\hat p\,\mathrm{e}^{\mathrm{i}\omega t}\right)
+\]</div>
+<p>geschrieben. Der entsprechende Ansatz für die stationäre Verschiebung lautet <span class="arithmatex">\(u(t)=\operatorname{Re}(\hat u\,\mathrm{e}^{\mathrm{i}\omega t})\)</span>. Damit folgt:</p>
+<div class="arithmatex">\[
+\underbrace{\left(K-\omega^2M+\mathrm{i}\omega C\right)}_{K_\mathrm{dyn}(\omega)}\hat u=\hat p
+\]</div>
+<p>Die dynamische Steifigkeit <span class="arithmatex">\(K_\mathrm{dyn}\)</span> hängt von der Anregungsfrequenz ab. Für einen einzelnen Verschiebungsfreiheitsgrad sind <span class="arithmatex">\(\lvert\hat u_j\rvert\)</span> die Amplitude und <span class="arithmatex">\(\arg(\hat u_j)\)</span> die Phase bezüglich der gewählten Zeitreferenz. Eine Sinusanregung lässt sich in derselben Schreibweise durch eine entsprechende Lastphase darstellen <sup id="fnref:AnsysHarmonicTheory"><a class="footnote-ref" href="#fn:AnsysHarmonicTheory">1</a></sup>.</p>
+<h3 id="frequenzgangfunktion">Frequenzgangfunktion<a class="headerlink" href="#frequenzgangfunktion" title="Permanent link">&para;</a></h3>
+<p>Für eine einzelne harmonische Kraft am Freiheitsgrad <span class="arithmatex">\(k\)</span> und die Verschiebungsantwort am Freiheitsgrad <span class="arithmatex">\(j\)</span> gilt:</p>
+<div class="arithmatex">\[
+H_{jk}(\omega)=\frac{\hat u_j(\omega)}{\hat F_k(\omega)}
+\]</div>
+<p>Dieser Verschiebungsfrequenzgang hat die Einheit <span class="arithmatex">\(\mathrm{m/N}\)</span>. Betrag und Phase hängen von Anregungsort, Messort und Richtung ab. Bei mehreren gleichzeitig wirkenden Lasten muss deren räumliche Verteilung einschließlich der relativen Phasen festgelegt werden.</p>
+<p>Eine Eigenfrequenz führt nicht zwangsläufig zu einer sichtbaren Spitze in jedem Frequenzgang. Entscheidend ist, ob die Last die betreffende Mode anregt und ob die gewählte Antwortgröße diese Mode erfasst. Deshalb ist ein fester Auswertepunkt mit definierter Richtung aussagekräftiger als ein über die Struktur wechselndes Verschiebungsmaximum.</p>
+<h3 id="dampfung-und-dynamische-uberhohung">Dämpfung und dynamische Überhöhung<a class="headerlink" href="#dampfung-und-dynamische-uberhohung" title="Permanent link">&para;</a></h3>
+<p>Für den viskos gedämpften Einmassenschwinger mit Masse <span class="arithmatex">\(m\)</span>, Dämpfungskonstante <span class="arithmatex">\(d\)</span>, Federsteifigkeit <span class="arithmatex">\(c\)</span> und konstanter Kraftamplitude <span class="arithmatex">\(F_0\)</span> gilt:</p>
+<div class="arithmatex">\[
+m\ddot{x}+d\dot{x}+cx=F_0\cos(\omega t),\qquad
+\omega_0=\sqrt{\frac{c}{m}},\qquad
+\zeta=\frac{d}{2\sqrt{mc}},\qquad r=\frac{\omega}{\omega_0}
+\]</div>
+<p>Die Amplitude bezogen auf die statische Auslenkung <span class="arithmatex">\(x_\mathrm{stat}=F_0/c\)</span> ist:</p>
+<div class="arithmatex">\[
+V(r)=\frac{X}{x_\mathrm{stat}}
+=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}
+\]</div>
+<p>Die Phasenverzögerung wird quadrantenrichtig mit <span class="arithmatex">\(\varphi=\operatorname{atan2}(2\zeta r,1-r^2)\)</span> bestimmt; die Antwort lautet <span class="arithmatex">\(x(t)=X\cos(\omega t-\varphi)\)</span>. Bei <span class="arithmatex">\(r=1\)</span> und <span class="arithmatex">\(\zeta&gt;0\)</span> gilt <span class="arithmatex">\(V=1/(2\zeta)\)</span>. Das Amplitudenmaximum liegt für <span class="arithmatex">\(0&lt;\zeta&lt;1/\sqrt{2}\)</span> bei <span class="arithmatex">\(r=\sqrt{1-2\zeta^2}\)</span>, also etwas unterhalb der ungedämpften Eigenfrequenz.</p>
+<p>Mehr Dämpfung reduziert und verbreitert die Resonanzspitze dieses Modells. Sie bringt die Bewegung bei fortgesetzter harmonischer Anregung jedoch nicht zur Ruhe: Der freie Anteil klingt ab, die erzwungene Antwort bleibt bestehen. Ohne Dämpfung existiert bei resonanter Anregung einer angekoppelten Mode keine endliche stationäre Lösung.</p>
+<div class="admonition note">
+<p class="admonition-title">Geltungsbereich</p>
+<p>Die Überhöhungsfunktion gilt für einen Einmassenschwinger mit konstanter Kraftamplitude. Bei einer Unwuchtanregung wächst die Kraftamplitude mit dem Quadrat der Drehzahl. Die Kurven dürfen deshalb nicht unmittelbar gleichgesetzt werden.</p>
+</div>
+<h3 id="modenuberlagerung">Modenüberlagerung<a class="headerlink" href="#modenuberlagerung" title="Permanent link">&para;</a></h3>
+<p>Die Verschiebung wird durch eine begrenzte Anzahl von Eigenformen angenähert:</p>
+<div class="arithmatex">\[
+u(t)\approx\Phi q(t)=\sum_{r=1}^{n}\phi_r q_r(t)
+\]</div>
+<p>Bei entkoppelbaren modalen Gleichungen gilt für jede berücksichtigte Mode:</p>
+<div class="arithmatex">\[
+\left(k_r-\omega^2m_r+\mathrm{i}\omega c_r\right)\hat q_r=\hat p_r
+\]</div>
+<p>Die Reduktion kann den Rechenaufwand erheblich verringern. Ihre Genauigkeit hängt von der Eignung der modalen Basis ab. Die Modenzahl ist daher durch Vergleichsrechnungen zu prüfen; die ersten sechs Moden sind kein allgemeines Genauigkeitskriterium. Eine direkte harmonische Lösung benötigt keine vorgeschaltete Modalanalyse <sup id="fnref:AnsysHarmonicGuide"><a class="footnote-ref" href="#fn:AnsysHarmonicGuide">2</a></sup>.</p>
+<h3 id="modellannahmen-und-dampfungsmodelle">Modellannahmen und Dämpfungsmodelle<a class="headerlink" href="#modellannahmen-und-dampfungsmodelle" title="Permanent link">&para;</a></h3>
+<p>Die Betrachtung setzt lineares Verhalten, kleine Verformungen und unveränderte Lagerungs- und Kontaktzustände voraus. Elastizitätsmodul und Geometrie bestimmen die Steifigkeit; für die Trägheit ist zusätzlich die Dichte erforderlich.</p>
+<p>Viskose Dämpfung, modale Dämpfungsgrade und strukturelle Dämpfung sind unterschiedliche Modellierungen. Bei Rayleigh-Dämpfung gilt beispielsweise <span class="arithmatex">\(C=\alpha M+\beta K\)</span>, mit <span class="arithmatex">\(\alpha\)</span> in <span class="arithmatex">\(\mathrm{s^{-1}}\)</span> und <span class="arithmatex">\(\beta\)</span> in <span class="arithmatex">\(\mathrm{s}\)</span>. Ein modaler Dämpfungsgrad <span class="arithmatex">\(\zeta\)</span> ist dimensionslos. Ein struktureller Verlustfaktor darf nicht ungeprüft als derselbe Zahlenwert eingegeben werden.</p>
+<h2 id="aufgabenstellung-vorgesehenes-anschlussbeispiel">Aufgabenstellung – vorgesehenes Anschlussbeispiel<a class="headerlink" href="#aufgabenstellung-vorgesehenes-anschlussbeispiel" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Beispiel noch festzulegen</p>
+<p>Ziel ist eine harmonische Analyse einer bereits aus der Modalanalyse bekannten Struktur. Ob der dortige Balken verwendet oder ein neues Beispiel entwickelt wird, bleibt offen. Geometrie, Material, Lagerflächen, Lastamplitude, Lastrichtung, Auswertepunkt und Frequenzbereich sind vor der Durchführung verbindlich festzulegen.</p>
+</div>
+<p>Für das spätere Beispiel sind folgende Untersuchungen vorgesehen:</p>
+<ol>
+<li>Eigenfrequenzen und Eigenformen des gelagerten Modells bestimmen.</li>
+<li>Eine harmonische Last mit festgelegter Amplitude und Phase aufbringen.</li>
+<li>Betrag und Phase der gerichteten Verschiebung an einem festen Punkt über der Frequenz auswerten.</li>
+<li>Den Einfluss der Dämpfung untersuchen. Der aus der Vorlage stammende Wert <span class="arithmatex">\(\zeta=0{,}02\)</span> kann als illustrativer Rechenfall dienen; er ist kein experimentell bestimmter Materialkennwert.</li>
+<li>Netz, Frequenzauflösung und Anzahl berücksichtigter Moden getrennt variieren.</li>
+<li>Spannungen bei ausgewählten Antwortspitzen untersuchen und die Annahme linearen Verhaltens prüfen.</li>
+</ol>
+<h2 id="umsetzung-in-ansys-vorgesehener-ablauf">Umsetzung in ANSYS – vorgesehener Ablauf<a class="headerlink" href="#umsetzung-in-ansys-vorgesehener-ablauf" title="Permanent link">&para;</a></h2>
+<h3 id="1-projektverwaltung-und-geometrieimport">1. Projektverwaltung und Geometrieimport<a class="headerlink" href="#1-projektverwaltung-und-geometrieimport" title="Permanent link">&para;</a></h3>
+<p>Ein modales Analysesystem anlegen und die festgelegte Geometrie importieren. Projekt und Einheiten wie in den bisherigen Modulen dokumentieren.</p>
+<h3 id="2-material-und-netz">2. Material und Netz<a class="headerlink" href="#2-material-und-netz" title="Permanent link">&para;</a></h3>
+<p>Elastizitätsmodul, Querkontraktionszahl und Dichte zuweisen. Netz und Elementordnung an die Geometrie anpassen und anhand der relevanten Eigenfrequenzen sowie später der Antwortgrößen prüfen. Eine gleichmäßige Netzansicht allein ist kein Genauigkeitsnachweis.</p>
+<p>Eine Euler–Bernoulli-Balkenlösung kann für ausreichend schlanke Balken als analytischer Vergleich dienen. Sie ist nicht mit der tatsächlichen Elementformulierung gleichzusetzen: BEAM188 und BEAM189 berücksichtigen Schubverformungen nach Timoshenko, siehe <a href="../05_elementtypen_ansatzf/#elementtypen-in-ansys">Elementtypen</a>. Bei einem Volumenmodell ist die verwendete Volumenelementformulierung maßgeblich.</p>
+<h3 id="3-modalanalyse-und-verknupfung">3. Modalanalyse und Verknüpfung<a class="headerlink" href="#3-modalanalyse-und-verknupfung" title="Permanent link">&para;</a></h3>
+<p>Die vorgesehenen Lagerbedingungen aufbringen und geeignete Moden berechnen. Anschließend eine harmonische Analyse mit der modalen Lösung verknüpfen. Prüfen, welche Geometrie-, Netz- und Lagerungsdaten übernommen wurden. Die Eigenformdarstellung liefert keine Lastamplitude.</p>
+<h3 id="4-harmonische-last-und-dampfung">4. Harmonische Last und Dämpfung<a class="headerlink" href="#4-harmonische-last-und-dampfung" title="Permanent link">&para;</a></h3>
+<p>Lastfläche beziehungsweise Lastort, Richtung, Amplitude und Phase festlegen. Ein Druck wirkt normal zur ausgewählten Fläche; eine globale Richtung darf daraus nur mit Kenntnis der Flächenorientierung abgeleitet werden. Dämpfungsmodell und Parameter ausdrücklich dokumentieren <sup id="fnref2:AnsysHarmonicGuide"><a class="footnote-ref" href="#fn:AnsysHarmonicGuide">2</a></sup>.</p>
+<h3 id="5-frequenzbereich-und-auflosung">5. Frequenzbereich und Auflösung<a class="headerlink" href="#5-frequenzbereich-und-auflosung" title="Permanent link">&para;</a></h3>
+<p>Den Frequenzbereich aus Fragestellung und relevanten Moden ableiten. In der Nähe schmaler Spitzen zusätzliche Frequenzpunkte verwenden. Eine pauschale Zahl von 50 Intervallen reicht als Nachweis nicht aus. Die Auflösung erhöhen, bis sich Lage und Höhe der ausgewerteten Spitze ausreichend wenig ändern.</p>
+<h3 id="6-auswertung">6. Auswertung<a class="headerlink" href="#6-auswertung" title="Permanent link">&para;</a></h3>
+<p>Gerichtete Verschiebungsamplitude und Phase am festgelegten Punkt auswerten. Frequenz in Hz, Verschiebung mit Einheit und Phase in Grad dokumentieren. Bei einem Phasensprung zunächst die gewählte Winkeldarstellung und sehr kleine Antwortamplituden prüfen.</p>
+<p>Spannungen an den für sie maßgebenden Frequenzen untersuchen. Eine Verschiebungsspitze an einem Punkt muss nicht mit der größten lokalen Spannung zusammenfallen. Bei komplexen mehrkomponentigen Spannungszuständen ist die Definition der ausgegebenen Vergleichsspannung einschließlich der Phasenauswertung zu beachten.</p>
+<h2 id="diskussion-der-ergebnisse">Diskussion der Ergebnisse<a class="headerlink" href="#diskussion-der-ergebnisse" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Stimmen auffällige Antwortfrequenzen mit anregbaren Eigenformen überein?</li>
+<li>Wie verändern sich Amplitude und Phase bei veränderter Dämpfung?</li>
+<li>Bleibt das Ergebnis bei feinerem Netz, höherer Frequenzauflösung und größerer modaler Basis stabil?</li>
+<li>Sind Spannungen und Verschiebungen mit den linearen Modellannahmen vereinbar?</li>
+<li>Nähert sich die Antwort bei niedrigen Frequenzen der entsprechenden statischen Lösung an, sofern keine Starrkörperbewegung vorliegt?</li>
+</ul>
+<p>Numerische Ergebnisse sind erst nach Durchführung dieser Prüfungen zu ergänzen. Ein Vergleich mit einer analytischen Lösung prüft das Rechenmodell; eine experimentelle Validierung erfordert Messdaten.</p>
+<h2 id="arbeitsstand-des-beispiels">Arbeitsstand des Beispiels<a class="headerlink" href="#arbeitsstand-des-beispiels" title="Permanent link">&para;</a></h2>
+<p>Die Geometrie <a href="../media/09_frequenzantwort/Hbeam.stp">Hbeam.stp</a> und die zehn ursprünglichen englischen Aufnahmen liegen als Arbeitsmaterial im Medienordner dieses Moduls. Sie dokumentieren die Herkunft des H-Profil-Beispiels und werden noch nicht als Kursanleitung eingebunden.</p>
+<p>Die Vorlage verwendet ein an beiden Stirnflächen fixiertes H-Profil, eine globale Elementgröße von 15 mm und eine Druckamplitude von 2.000 MPa. Materialdaten und Belastung sind für ein belastbares Referenzbeispiel nicht hinreichend dokumentiert beziehungsweise geprüft. Diese Einstellungen und die daraus gezeigten Ergebnisse werden deshalb nicht als Referenz übernommen. Für eine spätere Verwendung sind eine geeignete Last, eine nachvollziehbare Netzstudie und neue DE/EN-Aufnahmen erforderlich.</p>
+<h2 id="quiz-zur-selbstkontrolle">Quiz zur Selbstkontrolle<a class="headerlink" href="#quiz-zur-selbstkontrolle" title="Permanent link">&para;</a></h2>
+<!-- markdownlint-disable MD033 -->
+
+<div class="quiz"><h3>Welche Antwort berechnet eine harmonische Analyse?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-0-0" ><label for="quiz-0-0">Den vollständigen Einschwingvorgang nach dem Einschalten einer Last</label></div><div><input type="radio" name="answer" value="1" id="quiz-0-1" correct><label for="quiz-0-1">Die stationäre Antwort auf eine harmonische Anregung</label></div><div><input type="radio" name="answer" value="2" id="quiz-0-2" ><label for="quiz-0-2">Ausschließlich Eigenfrequenzen ohne äußere Last</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">Amplitude und Phase werden für die vorgegebene Anregungsfrequenz bestimmt.</section></div>
+
+<div class="quiz"><h3>Was geschieht bei vorhandener Dämpfung und fortgesetzter harmonischer Anregung?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-1-0" correct><label for="quiz-1-0">Der freie Anteil klingt ab; die stationäre erzwungene Antwort bleibt bestehen.</label></div><div><input type="radio" name="answer" value="1" id="quiz-1-1" ><label for="quiz-1-1">Jede Bewegung kommt nach ausreichend langer Zeit zum Stillstand.</label></div><div><input type="radio" name="answer" value="2" id="quiz-1-2" ><label for="quiz-1-2">Die Kraftamplitude wird automatisch null.</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">Dämpfung bedeutet bei fortgesetzter Anregung nicht, dass die Struktur zur Ruhe kommt.</section></div>
+
+<div class="quiz"><h3>Wie wird eine schmale Resonanzspitze zuverlässig aufgelöst?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-2-0" ><label for="quiz-2-0">Durch eine möglichst große Lastamplitude</label></div><div><input type="radio" name="answer" value="1" id="quiz-2-1" ><label for="quiz-2-1">Durch genau sechs Eigenmoden in jedem Modell</label></div><div><input type="radio" name="answer" value="2" id="quiz-2-2" correct><label for="quiz-2-2">Durch eine Prüfung mit zusätzlichen Frequenzpunkten im Bereich der Spitze</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">Netz, modale Basis und Frequenzauflösung sind getrennt zu prüfen.</section></div>
+
+<div class="quiz"><h3>Warum kann eine Eigenfrequenz im gewählten Frequenzgang kaum sichtbar sein?</h3><form><fieldset><div><input type="radio" name="answer" value="0" id="quiz-3-0" ><label for="quiz-3-0">Jede Eigenfrequenz muss in jedem Frequenzgang gleich stark erscheinen.</label></div><div><input type="radio" name="answer" value="1" id="quiz-3-1" correct><label for="quiz-3-1">Die Last regt die Mode kaum an oder der Auswertepunkt erfasst sie kaum.</label></div><div><input type="radio" name="answer" value="2" id="quiz-3-2" ><label for="quiz-3-2">Die Materialdichte spielt in der Dynamik keine Rolle.</label></div></fieldset><button type="submit" class="quiz-button">Submit</button></form><section class="content hidden">Ort und Richtung von Anregung und Antwort bestimmen die Sichtbarkeit einer Mode.</section></div>
+
+<!-- markdownlint-enable MD033 -->
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:AnsysHarmonicTheory">
+<p>Ansys, Inc. Harmonic analysis: theory reference. URL: <a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/ans_thry/thy_anproc4.html">https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/ans_thry/thy_anproc4.html</a> (visited on 2026-11-18).&#160;<a class="footnote-backref" href="#fnref:AnsysHarmonicTheory" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:AnsysHarmonicGuide">
+<p>Ansys, Inc. Harmonic response analysis: mechanical user's guide. URL: <a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/wb_sim/ds_harmonic_analysis_type.html">https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/wb_sim/ds_harmonic_analysis_type.html</a> (visited on 2026-11-18).&#160;<a class="footnote-backref" href="#fnref:AnsysHarmonicGuide" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:AnsysHarmonicGuide" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div><style type="text/css">.quiz {
+  border: 1px solid black;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+/* Set margin-top of first quiz child */
+.quiz > *:first-child {
+  margin-top: 0;
+}
+.hidden {
+  display: none;
+}
+
+form button {
+  background-color: var(--md-primary-fg-color);
+  border: none;
+  color: var(--md-primary-bg-color);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 0.8rem;
+}
+
+.wrong label {
+  color: red;
+}
+.correct label {
+  color: green;
+}
+
+fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+}
+fieldset input {
+  margin: 0 10px;
+}
+fieldset label {
+  margin: 0 10px;
+}
+
+label.correct {
+  color: green;
+}
+label.wrong {
+  color: red;
+}
+input[type='radio'].correct {
+  accent-color: green;
+}
+input[type='radio'].wrong {
+  accent-color: red;
+}
+.content {
+  margin: 10px;
+}
+</style><script type="text/javascript" defer>document.querySelectorAll('.quiz').forEach((quiz) => {
+  let form = quiz.querySelector('form');
+  let fieldset = form.querySelector('fieldset');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    let selectedAnswers = form.querySelectorAll('input[name="answer"]:checked');
+    let correctAnswers = fieldset.querySelectorAll(
+      'input[name="answer"][correct]'
+    );
+    // Check if all correct answers are selected
+    let is_correct = selectedAnswers.length === correctAnswers.length;
+    for (let i = 0; i < selectedAnswers.length; i++) {
+      if (!selectedAnswers[i].hasAttribute('correct')) {
+        is_correct = false;
+        break;
+      }
+    }
+    let section = quiz.querySelector('section');
+    if (is_correct) {
+      section.classList.remove('hidden');
+      resetFieldset(fieldset);
+      // Mark all fields with colors
+      const allAnswers = fieldset.querySelectorAll('input[name="answer"]');
+      for (let i = 0; i < allAnswers.length; i++) {
+        if (allAnswers[i].hasAttribute('correct')) {
+          allAnswers[i].parentElement.classList.add('correct');
+        } else {
+          allAnswers[i].parentElement.classList.add('wrong');
+        }
+      }
+    } else {
+      section.classList.add('hidden');
+      resetFieldset(fieldset);
+      // Mark wrong fields with colors
+      for (let i = 0; i < selectedAnswers.length; i++) {
+        if (!selectedAnswers[i].hasAttribute('correct')) {
+          selectedAnswers[i].parentElement.classList.add('wrong');
+        } else {
+          selectedAnswers[i].parentElement.classList.add('correct');
+        }
+      }
+    }
+  });
+});
+
+function resetFieldset(fieldset) {
+  const fieldsetChildren = fieldset.children;
+  for (let i = 0; i < fieldsetChildren.length; i++) {
+    fieldsetChildren[i].classList.remove('wrong');
+    fieldsetChildren[i].classList.remove('correct');
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Zurück zum Seitenanfang
+</button>
+        
+      </main>
+      
+        <p style="text-align: center; font-size: 0.8em;">
+  © 2025 Prof. Dr.-Ing. Steffen Jäger – All rights reserved.
+</p>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.top", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+      
+        <script src="../js/plotly-init.js"></script>
+      
+    
+  <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "fade"});
+document$.subscribe(() => { lightbox.reload() });
+</script></body>
+</html>
