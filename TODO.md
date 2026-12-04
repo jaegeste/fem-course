@@ -16,4 +16,4 @@
 - [x] Frequenzantwort – B2 in einen korrigierten DE/EN-Modulentwurf überführt; noch nicht in der Navigation.
 - [ ] Frequenzantwort – Anschlussbeispiel auswählen (vorhandener Balken oder neues Beispiel); Geometrie, Material, Lagerung, Last, Auswertepunkt und Frequenzbereich festlegen und rechnen. Alte H-Profil-Aufnahmen im Medienordner sind ungeprüftes Arbeitsmaterial.
 - [ ] Frequenzantwort – Netz-, Frequenzauflösungs- und Modenzahlstudie durchführen; Referenzergebnisse und DE/EN-Screenshots ergänzen. Deutsche Menübezeichnungen für harmonisches Analysesystem, modale Verknüpfung, Dämpfung, Frequenzantwort und Phasenausgabe in ANSYS prüfen; Anleitung derzeit beschreibend.
-- [ ] Drucksensor-Aufgabenentwurf in Übungen (DE/EN auskommentiert) – vom Dozenten zu überarbeiten; erst nach ausdrücklicher Freigabe wieder einblenden. STEP-Abmessungen, Membran-Rahmen-Verbindung und Lagerfläche in ANSYS prüfen; Netzstudie, analytischen Vergleich und Druckskalierung rechnen; Referenzlösung und Klausurumfang vor Freigabe festlegen.
+- [ ] Übung Druckbehälter – Lagerung und Lastbezug am bereitgestellten STEP-Viertelmodell in ANSYS prüfen.

@@ -2,47 +2,7 @@
 
 The following exercises serve to **deepen the knowledge acquired in the modules**. All FE analyses must produce results whose magnitude is as independent as possible from the mesh influence, every numerical value used in Excel calculations must include its unit, and all analytical solutions must be created in Excel with regard to the exam.
 
-<!--
-TODO: To be revised by the lecturer. Display only after explicit approval.
-
-## Pressure Sensor – Draft Exercise
-
-!!! warning "Draft – not yet approved as an examination task"
-    Geometry import, the connection between diaphragm and frame, and reference results must be checked before use in an exercise or examination. The task consolidates familiar FEM methods; knowledge of electrical sensor readout is not required.
-
-### Task Definition
-
-The geometry of a pressure sensor is provided in [drucksensor.stp](media/uebungen/drucksensor.stp). A square diaphragm with a free side length of **10 mm** and a thickness of **0.1 mm** is supported by a surrounding frame. The frame has external dimensions of **14 mm × 14 mm** and a height of **1 mm**.
-
-For this task, silicon is modelled as homogeneous, isotropic and linearly elastic as a simplification. Use **E = 163,000 N/mm²** and **ν = 0.27**. The underside of the surrounding frame is fixed. A continuous mechanical connection without relative movement is assumed between diaphragm and frame. A uniform pressure of **p = 1 kPa = 0.001 N/mm²** acts vertically downwards, normal to the free upper diaphragm surface. Use small deformations.
-
-### Pressure sensor task a)
-
-Use two mutually perpendicular symmetry planes through the diaphragm centre and create a quarter model. Explain in Excel why geometry, material, supports and loading permit this reduction. Which displacement components must be constrained on the cut faces? Which pressure must be applied to the quarter model?
-
-### Pressure sensor task b)
-
-Calculate the displacement of the diaphragm centre normal to the diaphragm in ANSYS. Document the evaluation direction and use the magnitude of this displacement for the following comparisons. Perform a mesh study and demonstrate that the evaluated displacement changes by less than **5 %** with further refinement. Document mesh sizes, element counts and results in Excel.
-
-### Pressure sensor task c)
-
-For a thin square plate ideally clamped along all four edges under uniform pressure, the following approximation applies [@TimoshenkoPlates1959]:
-
-\[
-D=\frac{Et^3}{12(1-\nu^2)},\qquad
-w_\mathrm{max}=0.00126\,\frac{pa^4}{D}
-\]
-
-Here, \(a\) is the **full free side length** of the plate, \(t\) is its thickness and \(D\) is the plate flexural rigidity in \(\mathrm{N\,mm}\) when using N and mm. The formula assumes small deflections and ideal edge clamping.
-
-Calculate the analytical centre deflection in Excel and determine the relative deviation of your FE result from the analytical value. Also assess the ratio \(w_\mathrm{max}/t\). Explain why an explicitly modelled frame may differ from ideal clamping directly at the diaphragm edge, even when its underside is fixed. Assess mesh convergence separately from agreement with the analytical idealisation.
-
-### Pressure sensor task d)
-
-The pressure is increased to **2 kPa** without changing the geometry. Predict the centre deflection using your linear-elastic FE result and check the prediction in ANSYS. Document in Excel which modelling assumptions this scaling relies on.
-
 ---
--->
 
 ## Steel ruler
 
@@ -65,6 +25,20 @@ The illustrated hold-down device is provided in the file [niederhalter.stp](medi
 [![Boundary conditions for the static structural analysis of the hold-down device](media/uebungen/niederhalter.png){width=350px}](media/uebungen/niederhalter.png "Boundary conditions for the static structural analysis of the hold-down device"){.glightbox}
 
 Determine the notch stress factor for the transition between the small and large cross-section. Use ANSYS and Excel for this purpose. The relation \(\sigma_k = \sigma_n \cdot \alpha_k\) applies.
+
+---
+
+## Lock
+
+The lock shown in the figure is provided in [verschluss.stp](media/uebungen/verschluss.stp). It is loaded and fixed as shown in the figure.
+
+[![Lock with the fixed support and compressive force marked](media/uebungen/01_verschluss.png){width=500px}](media/uebungen/01_verschluss.png "Lock with the boundary conditions marked"){.glightbox}
+
+Calculate the stress concentration factor for the critical cross-section using ANSYS and Excel. Use the relationship \(\sigma_k = \sigma_n \cdot \alpha_k\).
+
+Regardless of where you identify the critical cross-section, use a cross-sectional area of **1,200.00 mm²** in the calculation.
+
+Create a focused result for the equivalent stress at the critical cross-section and use adaptive meshing to obtain the best possible approximation (change **< 10%**).
 
 ---
 
@@ -163,6 +137,36 @@ Use the symmetry of the rectangular flange by means of a *cyclic region*. Calcul
 [![Rectangular flange, surface for tensile force application](media/uebungen/rechteckflansch_2.png){width=400px}](media/uebungen/rechteckflansch_2.png " Surface for tensile force application"){.glightbox}
 
 Extend the model by adding the force and use ANSYS to calculate the maximum equivalent stress and the maximum deformation.
+
+---
+
+## Leaf spring
+
+The leaf spring shown is made of structural steel according to the ANSYS database. Use the symmetry of the leaf spring. A quarter model is provided in [blattfeder_schnitt.stp](media/uebungen/blattfeder_schnitt.stp).
+
+[![Full leaf spring with the support and load faces marked](media/uebungen/02_blattfeder.png){width=600px}](media/uebungen/02_blattfeder.png "Leaf spring with the boundary conditions marked"){.glightbox}
+
+The leaf spring is fixed at the lateral boundary faces. This applies to the faces marked in blue and the opposite faces. On the full model, the **total force \(F = 10{,}000\,\mathrm{N}\)** acts on the face marked in red.
+
+Use ANSYS to calculate the maximum equivalent stress and the maximum deformation. Refine the mesh manually at the locations of highest equivalent stress.
+
+---
+
+## Pressure vessel
+
+### Task Definition
+
+A pressure vessel made of structural steel according to the ANSYS database is subjected to an internal pressure of **100 bar**. The quarter model is provided in [druckbehaelter_schnitt.stp](media/uebungen/druckbehaelter_schnitt.stp).
+
+[![Pressure vessel with the loaded faces and tensile forces marked](media/uebungen/03_druckbehaelter.png){width=600px}](media/uebungen/03_druckbehaelter.png "Pressure vessel with the loaded faces marked"){.glightbox}
+
+### Pressure vessel subtask a)
+
+Explain in Excel why the quarter model is suitable for this load case. Apply frictionless supports to the symmetry cut faces and calculate the maximum deformation and equivalent stress.
+
+### Pressure vessel subtask b)
+
+In the full model, an additional tensile force of **50 kN** acts on the faces marked in the figure. Calculate the maximum deformation and equivalent stress in a second analysis using the same engineering data and geometry. Use a convergence criterion of **1%** allowable change for the stress.
 
 ---
 

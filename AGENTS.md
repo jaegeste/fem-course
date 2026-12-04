@@ -2,15 +2,18 @@
 
 ## Kursinhalte
 
-- Kursseiten in `docs/` in beiden Sprachfassungen pflegen. Deutsche Dateien verwenden `.md`, englische `.en.md`. Englischen Fließtext in British English schreiben. Offizielle ANSYS-Menütexte im Original der jeweiligen Oberfläche wiedergeben.
+- Kursseiten in `docs/` in beiden Sprachfassungen pflegen. Deutsche Dateien verwenden `.md`, englische `.en.md`. Englischen Fließtext in British English schreiben.
 - Übersetzungen inhaltlich und strukturell 1:1 halten. Werte, Einheiten, Gleichungen, Links und Reihenfolge abgleichen. Bildtitel, Alt-Texte und Beschriftungen übersetzen. Sprachneutrale Bilder können beide Fassungen gemeinsam nutzen.
 - CAD-Bauteilnamen nicht übersetzen. Insbesondere bei der Windenergieanlage bleiben Rotoreinheit, Gondel, Turm und Bodenplatte auch in der EN-Seite und in Aufnahmehinweisen deutsch, damit sie zu den CAD- und Strukturbaumnamen passen.
 - Aufbau, Ton und Überschriften am jeweiligen Modul ausrichten. Aufgaben heißen auf Deutsch **Aufgabenstellung**, auf Englisch **Task Definition**.
-- Peer-Teaching-Material zuerst fachlich und auf Mehrwert gegenüber dem Kurs prüfen. Belege der jeweiligen Aussage zuordnen. Freigegebene Inhalte in der Struktur und Sprache des Zielmoduls einarbeiten.
-- Modellannahmen, Randbedingungen, Lastdefinitionen, Materialdaten und Ergebnisse aus der Vorlage belegen. Fehlende Angaben, Widersprüche und fachlich sinnvolle Ergänzungen zur Entscheidung vorlegen. Neue fachliche Inhalte erst nach ausdrücklicher Freigabe einarbeiten.
-- ANSYS-Menüeinträge in der Sprache der Kursseite wiedergeben. Beispielsweise entspricht *Fixierte Lagerung* dem englischen *Fixed Support*. Unbestätigte Menübezeichnungen im Fließtext beschreiben und zur Prüfung in `TODO.md` erfassen.
+- Offizielle ANSYS-Menüeinträge für jede Kursfassung so wiedergeben, wie sie in der jeweiligen Sprachoberfläche stehen. Beispielsweise entspricht *Fixierte Lagerung* dem englischen *Fixed Support*. Unbestätigte Menübezeichnungen im Fließtext beschreiben und zur Prüfung in `TODO.md` erfassen.
 - Bilder und CAD-Dateien im vorhandenen Medienordner des Moduls ablegen. Screenshots fortlaufend nummerieren, EN-Varianten mit `.en` vor der Dateiendung kennzeichnen und nach dem bestehenden Lightbox-Muster einbinden.
 - Offene redaktionelle Aufgaben knapp als Markdown-Checkboxen in `TODO.md` im Projektstamm pflegen.
+
+## Fachliche Prüfung und Freigabe
+
+- Peer-Teaching-Material zuerst fachlich und auf Mehrwert gegenüber dem Kurs prüfen. Belege der jeweiligen Aussage zuordnen. Freigegebene Inhalte in der Struktur und Sprache des Zielmoduls einarbeiten.
+- Modellannahmen, Randbedingungen, Lastdefinitionen, Materialdaten und Ergebnisse aus der Vorlage belegen. Fehlende Angaben, Widersprüche und fachlich sinnvolle Ergänzungen dem Nutzer zur Entscheidung vorlegen. Neue fachliche Inhalte erst nach ausdrücklicher Freigabe einarbeiten.
 
 ## Markdown und Diagramme
 
@@ -26,8 +29,10 @@
 
 ## Arbeitsablauf
 
+- Die KI implementiert und testet im vereinbarten Umfang. Der Nutzer prüft, entscheidet und verantwortet die Änderungen.
 - Der aktive Checkout liegt unter `D:\Workspace\fem-course`. Die lokale `.venv` und die VS-Code-Konfiguration verwenden projektbezogene Pfade. Der alte Checkout unter `D:\dev\fem-course` dient als Reserve.
-- Für Kursaufgaben im aktiven Checkout bleiben. Andere Checkouts oder Verzeichnisse nur bei ausdrücklichem Auftrag prüfen.
+- Für Kursaufgaben im aktiven Checkout und im bestehenden Berechtigungsrahmen arbeiten. Bestehende Änderungen respektieren. Andere Checkouts oder Verzeichnisse nur bei ausdrücklichem Auftrag prüfen.
 - MkDocs mit der lokalen `.venv` prüfen. Bei einem Build einen separaten Ausgabeordner verwenden, da `site/` versionierte Dateien enthält.
-- Änderungen und Prüfergebnisse für den Review bereitstellen. Branchwechsel, Commits und Deployment führt der Nutzer derzeit in VS Code aus.
+- Kursänderungen in beiden Sprachfassungen prüfen. Änderungen und Prüfergebnisse für den Review bereitstellen.
+- Branchwechsel, Commits und Deployments führt der Nutzer derzeit in VS Code aus. Commits, Pushes, Merges und Deployments setzen seine ausdrückliche Freigabe voraus.
 - Commit-Nachrichten auf Englisch formulieren und die gesamte vereinbarte Bearbeitungsrunde berücksichtigen.
